@@ -3,19 +3,24 @@ import { Response } from "express"
 import jwt from "jsonwebtoken"
 import User from "../models/user.model"
 import { ApiError } from "../utils/ApiError"
+import { Types } from "mongoose"
 
 interface logindata {
     email: string,
     password: string
 }
 
-interface jwtPayload {
-    sub: string,
-    role: string,
-    email: string,
-    username: string,
-    token: string
+
+
+
+export interface jwtPayload {
+    sub: Types.ObjectId;
+    role: string;
+    email: string;
+    username: string;
 }
+
+export interface LoginResponse extends jwtPayload { token: string; }
 
 interface registerdata extends logindata {
     username: string
@@ -25,7 +30,7 @@ interface registerdata extends logindata {
 const authService = {
 
 
-    loginService: async (value: logindata): Promise<jwtPayload> => {
+    loginService: async (value: logindata): Promise<LoginResponse> => {
 
         const user = await User.findOne({ email: value.email })
         if (!user) throw new ApiError(400, "Invalid credinatls!")
@@ -37,7 +42,7 @@ const authService = {
             username: user.username,
             role: user.role,
             email: user.email,
-            sub: user.id
+            sub: user._id
         }
 
         const token = jwt.sign(payload, process.env.JWT as string)

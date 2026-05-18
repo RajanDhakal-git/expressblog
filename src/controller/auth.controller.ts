@@ -21,7 +21,7 @@ export const loginController = asyncHandler(async (req, res) => {
         maxAge: 24 * 60 * 60 * 1000 // 1 day
     });
 
-    return new ApiResponse(200, "Login Success").send(res)
+    return new ApiResponse(200, "Login Success",payload).send(res)
 })
 
 

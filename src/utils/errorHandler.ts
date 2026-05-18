@@ -12,7 +12,7 @@ const errorHandler: ErrorRequestHandler = (
     res.status(statusCode).json({
         success: false,
         message: err.message || "Internal Server Error!",
-        errors: err
+      
     });
 };
 

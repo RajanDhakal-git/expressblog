@@ -5,6 +5,7 @@ import errorHandler from "./utils/errorHandler"
 import cookieParser from "cookie-parser"
 import cors from "cors"
 import authRoutes from "./routes/auth.routes"
+import profileRoute from "./routes/user.route"
 const app = express()
 config()
 
@@ -17,6 +18,7 @@ app.use(cors({
 
 
 app.use("/api/auth", authRoutes)
+app.use("/api/user",profileRoute)
 
 
 

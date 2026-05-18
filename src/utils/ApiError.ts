@@ -4,7 +4,6 @@ export class ApiError extends Error {
         public statusCode: number,
         public message: string,
         public errors: unknown = null,
-        public success: boolean = false
     ) {
         super(message);
         Error.captureStackTrace(this, this.constructor);
